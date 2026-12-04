@@ -1,22 +1,29 @@
 import java.util.NoSuchElementException;
 import student.TestCase;
 
-public class DLinkedDequeTest extends TestCase {
+public class DLinkedDequeTest
+    extends TestCase
+{
 
     private DLinkedDeque<String> deque;
 
-    public void setUp() {
+    public void setUp()
+    {
         deque = new DLinkedDeque<String>();
     }
 
-    public void testInitialState() {
+
+    public void testInitialState()
+    {
         assertTrue(deque.isEmpty());
         assertEquals(0, deque.size());
         assertNull(deque.peekFirst());
         assertNull(deque.peekLast());
     }
 
-    public void testAddFirstAndPeek() {
+
+    public void testAddFirstAndPeek()
+    {
         deque.addFirst("First");
         assertFalse(deque.isEmpty());
         assertEquals(1, deque.size());
@@ -29,7 +36,9 @@ public class DLinkedDequeTest extends TestCase {
         assertEquals("First", deque.peekLast());
     }
 
-    public void testAddLastAndPeek() {
+
+    public void testAddLastAndPeek()
+    {
         deque.addLast("First");
         assertFalse(deque.isEmpty());
         assertEquals(1, deque.size());
@@ -42,25 +51,35 @@ public class DLinkedDequeTest extends TestCase {
         assertEquals("Second", deque.peekLast());
     }
 
-    public void testAddNullThrowsException() {
+
+    public void testAddNullThrowsException()
+    {
         Exception firstNull = null;
-        try {
+        try
+        {
             deque.addFirst(null);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             firstNull = e;
         }
         assertNotNull(firstNull);
 
         Exception lastNull = null;
-        try {
+        try
+        {
             deque.addLast(null);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             lastNull = e;
         }
         assertNotNull(lastNull);
     }
 
-    public void testRemoveFirstSingleAndMultiple() {
+
+    public void testRemoveFirstSingleAndMultiple()
+    {
         deque.addLast("A");
         deque.addLast("B");
         deque.addLast("C");
@@ -82,7 +101,9 @@ public class DLinkedDequeTest extends TestCase {
         assertNull(deque.peekLast());
     }
 
-    public void testRemoveLastSingleAndMultiple() {
+
+    public void testRemoveLastSingleAndMultiple()
+    {
         deque.addLast("A");
         deque.addLast("B");
         deque.addLast("C");
@@ -104,25 +125,35 @@ public class DLinkedDequeTest extends TestCase {
         assertNull(deque.peekLast());
     }
 
-    public void testRemoveFromEmptyThrowsException() {
+
+    public void testRemoveFromEmptyThrowsException()
+    {
         Exception removeFirstEmpty = null;
-        try {
+        try
+        {
             deque.removeFirst();
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             removeFirstEmpty = e;
         }
         assertNotNull(removeFirstEmpty);
 
         Exception removeLastEmpty = null;
-        try {
+        try
+        {
             deque.removeLast();
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             removeLastEmpty = e;
         }
         assertNotNull(removeLastEmpty);
     }
 
-    public void testClearAndReuse() {
+
+    public void testClearAndReuse()
+    {
         deque.addFirst("One");
         deque.addLast("Two");
         deque.addFirst("Zero");
