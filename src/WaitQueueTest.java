@@ -2,17 +2,22 @@ import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
 import student.TestCase;
 
-public class WaitQueueTest extends TestCase {
+public class WaitQueueTest
+    extends TestCase
+{
 
     private WaitQueue queue;
     private LocalDateTime baseTime;
 
-    public void setUp() {
+    public void setUp()
+    {
         queue = new WaitQueue();
         baseTime = LocalDateTime.of(2026, 11, 13, 18, 0);
     }
 
-    public void testConstructorsAndInvalidMaxSize() {
+
+    public void testConstructorsAndInvalidMaxSize()
+    {
         assertTrue(queue.isEmpty());
         assertEquals(0, queue.size());
         assertNull(queue.peek());
@@ -21,25 +26,34 @@ public class WaitQueueTest extends TestCase {
         assertTrue(customQueue.isEmpty());
 
         Exception zeroSize = null;
-        try {
+        try
+        {
             new WaitQueue(0);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             zeroSize = e;
         }
         assertNotNull(zeroSize);
 
         Exception negativeSize = null;
-        try {
+        try
+        {
             new WaitQueue(-3);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             negativeSize = e;
         }
         assertNotNull(negativeSize);
     }
 
-    public void testEnqueueAndDequeueNormalParties() {
+
+    public void testEnqueueAndDequeueNormalParties()
+    {
         Reservation r1 = new Reservation("Alice", 2, false, baseTime);
-        Reservation r2 = new Reservation("Bob", 4, false, baseTime.plusMinutes(5));
+        Reservation r2 =
+            new Reservation("Bob", 4, false, baseTime.plusMinutes(5));
 
         queue.enqueue(r1);
         queue.enqueue(r2);
@@ -58,7 +72,9 @@ public class WaitQueueTest extends TestCase {
         assertNull(queue.peek());
     }
 
-    public void testEnqueueVIPOrderingAllBranches() {
+
+    public void testEnqueueVIPOrderingAllBranches()
+    {
         Reservation reg1 = new Reservation("RegOne", 2, false, baseTime);
         Reservation reg2 = new Reservation("RegTwo", 2, false, baseTime);
         Reservation vip1 = new Reservation("VipOne", 2, true, baseTime);
@@ -71,7 +87,8 @@ public class WaitQueueTest extends TestCase {
         queue.enqueueVIP(vip1);
         assertEquals("VipOne", queue.peek().getName());
 
-        // Branch 2: 0 < vipCount < deque.size() (inserts behind VipOne, ahead of RegOne)
+        // Branch 2: 0 < vipCount < deque.size() (inserts behind VipOne, ahead
+        // of RegOne)
         queue.enqueueVIP(vip2);
         assertEquals(4, queue.size());
         assertEquals("VipOne", queue.dequeue().getName());
@@ -87,14 +104,19 @@ public class WaitQueueTest extends TestCase {
         assertEquals("VipThree", queue.dequeue().getName());
     }
 
-    public void testValidationRejectsNullDuplicatesAndFullQueue() {
+
+    public void testValidationRejectsNullDuplicatesAndFullQueue()
+    {
         WaitQueue smallQueue = new WaitQueue(2);
 
         // Null reservation check
         Exception nullEnqueue = null;
-        try {
+        try
+        {
             smallQueue.enqueue(null);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             nullEnqueue = e;
         }
         assertNotNull(nullEnqueue);
@@ -103,56 +125,77 @@ public class WaitQueueTest extends TestCase {
         smallQueue.enqueue(first);
 
         // Duplicate name check (case-insensitive)
-        Reservation duplicate = new Reservation("SMITH", 4, true, baseTime.plusMinutes(2));
+        Reservation duplicate =
+            new Reservation("SMITH", 4, true, baseTime.plusMinutes(2));
         Exception dupThrown = null;
-        try {
+        try
+        {
             smallQueue.enqueueVIP(duplicate);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             dupThrown = e;
         }
         assertNotNull(dupThrown);
 
         // Fill to capacity
-        smallQueue.enqueue(new Reservation("Jones", 3, false, baseTime.plusMinutes(3)));
+        smallQueue.enqueue(
+            new Reservation("Jones", 3, false, baseTime.plusMinutes(3)));
         assertEquals(2, smallQueue.size());
 
         // Full queue check
-        Reservation overflow = new Reservation("Taylor", 2, false, baseTime.plusMinutes(4));
+        Reservation overflow =
+            new Reservation("Taylor", 2, false, baseTime.plusMinutes(4));
         Exception fullThrown = null;
-        try {
+        try
+        {
             smallQueue.enqueue(overflow);
-        } catch (IllegalStateException e) {
+        }
+        catch (IllegalStateException e)
+        {
             fullThrown = e;
         }
         assertNotNull(fullThrown);
     }
 
-    public void testDequeueEmptyThrows() {
+
+    public void testDequeueEmptyThrows()
+    {
         Exception thrown = null;
-        try {
+        try
+        {
             queue.dequeue();
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             thrown = e;
         }
         assertNotNull(thrown);
     }
 
-    public void testRemoveReservationSuccessAndVipCountUpdate() {
+
+    public void testRemoveReservationSuccessAndVipCountUpdate()
+    {
         Reservation vip1 = new Reservation("VipAlpha", 2, true, baseTime);
-        Reservation reg1 = new Reservation("RegBeta", 4, false, baseTime.plusMinutes(1));
-        Reservation vip2 = new Reservation("VipGamma", 2, true, baseTime.plusMinutes(2));
+        Reservation reg1 =
+            new Reservation("RegBeta", 4, false, baseTime.plusMinutes(1));
+        Reservation vip2 =
+            new Reservation("VipGamma", 2, true, baseTime.plusMinutes(2));
 
         queue.enqueueVIP(vip1);
         queue.enqueue(reg1);
         queue.enqueueVIP(vip2);
 
-        // Remove VipAlpha (case-insensitive) and verify vipCount decrements accurately
+        // Remove VipAlpha (case-insensitive) and verify vipCount decrements
+        // accurately
         assertTrue(queue.removeReservation("vipalpha"));
         assertEquals(2, queue.size());
         assertFalse(queue.containsName("VipAlpha"));
 
-        // Adding a new VIP should place them right behind VipGamma and ahead of RegBeta
-        Reservation vip3 = new Reservation("VipDelta", 3, true, baseTime.plusMinutes(3));
+        // Adding a new VIP should place them right behind VipGamma and ahead of
+        // RegBeta
+        Reservation vip3 =
+            new Reservation("VipDelta", 3, true, baseTime.plusMinutes(3));
         queue.enqueueVIP(vip3);
 
         assertEquals("VipGamma", queue.dequeue().getName());
@@ -160,15 +203,20 @@ public class WaitQueueTest extends TestCase {
         assertEquals("RegBeta", queue.dequeue().getName());
     }
 
-    public void testRemoveReservationExceptionsAndContainsNameEdgeCases() {
+
+    public void testRemoveReservationExceptionsAndContainsNameEdgeCases()
+    {
         assertFalse(queue.containsName(null));
         assertFalse(queue.containsName("Nobody"));
 
         // Removing from empty queue
         Exception emptyRemove = null;
-        try {
+        try
+        {
             queue.removeReservation("Alice");
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             emptyRemove = e;
         }
         assertNotNull(emptyRemove);
@@ -177,34 +225,43 @@ public class WaitQueueTest extends TestCase {
 
         // Null or blank name
         Exception nullName = null;
-        try {
+        try
+        {
             queue.removeReservation(null);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             nullName = e;
         }
         assertNotNull(nullName);
 
         Exception blankName = null;
-        try {
+        try
+        {
             queue.removeReservation("   ");
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             blankName = e;
         }
         assertNotNull(blankName);
 
         // Name not found in non-empty queue
         Exception missingName = null;
-        try {
+        try
+        {
             queue.removeReservation("Charlie");
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             missingName = e;
         }
         assertNotNull(missingName);
     }
 
-    // ---- NEW: order after interleaved enqueues and dequeues ----
 
-    public void testInterleavedEnqueueAndDequeueKeepsOrder() {
+    public void testInterleavedEnqueueAndDequeueKeepsOrder()
+    {
         Reservation ann = new Reservation("Ann", 2, false, baseTime);
         Reservation ben = new Reservation("Ben", 2, false, baseTime);
         Reservation cat = new Reservation("Cat", 2, false, baseTime);
