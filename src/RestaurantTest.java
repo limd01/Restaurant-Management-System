@@ -3,41 +3,62 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import student.TestCase;
 
-public class RestaurantTest extends TestCase {
+public class RestaurantTest
+    extends TestCase
+{
 
     private Restaurant restaurant;
     private LocalDateTime baseTime;
 
-    public void setUp() {
+    public void setUp()
+    {
         restaurant = new Restaurant();
         baseTime = LocalDateTime.of(2026, 11, 12, 18, 0);
     }
 
+
     /** Fills both 6-tops so any 6-person party must wait. */
-    private void fillSixTops() {
-        restaurant.addReservation(new Reservation("SixOne", 6, false, baseTime), baseTime);
-        restaurant.addReservation(new Reservation("SixTwo", 6, false, baseTime), baseTime);
+    private void fillSixTops()
+    {
+        restaurant.addReservation(
+            new Reservation("SixOne", 6, false, baseTime),
+            baseTime);
+        restaurant.addReservation(
+            new Reservation("SixTwo", 6, false, baseTime),
+            baseTime);
     }
 
-    private boolean registerThrows(String id) {
-        try {
+
+    private boolean registerThrows(String id)
+    {
+        try
+        {
             restaurant.registerMember(id);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             return true;
         }
         return false;
     }
 
-    private boolean isVipThrows(String id) {
-        try {
+
+    private boolean isVipThrows(String id)
+    {
+        try
+        {
             restaurant.isVipMember(id);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             return true;
         }
         return false;
     }
 
-    public void testInitialLayoutAndBestFitTable() {
+
+    public void testInitialLayoutAndBestFitTable()
+    {
         assertEquals(10, restaurant.getTables().size());
 
         // Party of 2 should get a 2-top
@@ -56,25 +77,35 @@ public class RestaurantTest extends TestCase {
         assertEquals(6, t6.getCapacity());
     }
 
-    public void testFindAvailableTableInvalidSizeThrows() {
+
+    public void testFindAvailableTableInvalidSizeThrows()
+    {
         Exception thrownLow = null;
-        try {
+        try
+        {
             restaurant.findAvailableTable(0);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             thrownLow = e;
         }
         assertNotNull(thrownLow);
 
         Exception thrownHigh = null;
-        try {
+        try
+        {
             restaurant.findAvailableTable(7);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             thrownHigh = e;
         }
         assertNotNull(thrownHigh);
     }
 
-    public void testAddReservationSeatsImmediatelyWhenTableOpen() {
+
+    public void testAddReservationSeatsImmediatelyWhenTableOpen()
+    {
         Reservation party = new Reservation("Smith", 2, false, baseTime);
         restaurant.addReservation(party, baseTime);
 
@@ -82,14 +113,22 @@ public class RestaurantTest extends TestCase {
         assertTrue(restaurant.isNameActive("smith"));
     }
 
-    public void testAddReservationQueuesWhenFullAndPrioritizesVIP() {
+
+    public void testAddReservationQueuesWhenFullAndPrioritizesVIP()
+    {
         // Fill both 6-tops
-        restaurant.addReservation(new Reservation("SixOne", 6, false, baseTime), baseTime);
-        restaurant.addReservation(new Reservation("SixTwo", 6, false, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("SixOne", 6, false, baseTime),
+            baseTime);
+        restaurant.addReservation(
+            new Reservation("SixTwo", 6, false, baseTime),
+            baseTime);
 
         // Next two 6-person parties must go to the waitlist
-        Reservation regularSix = new Reservation("RegularSix", 6, false, baseTime.plusMinutes(5));
-        Reservation vipSix = new Reservation("VipSix", 6, true, baseTime.plusMinutes(10));
+        Reservation regularSix =
+            new Reservation("RegularSix", 6, false, baseTime.plusMinutes(5));
+        Reservation vipSix =
+            new Reservation("VipSix", 6, true, baseTime.plusMinutes(10));
 
         restaurant.addReservation(regularSix, baseTime.plusMinutes(5));
         restaurant.addReservation(vipSix, baseTime.plusMinutes(10));
@@ -98,27 +137,40 @@ public class RestaurantTest extends TestCase {
         assertEquals("VipSix", restaurant.getWaitlist().peek().getName());
     }
 
-    public void testDuplicateNameInvariantThrows() {
+
+    public void testDuplicateNameInvariantThrows()
+    {
         Reservation first = new Reservation("Johnson", 2, false, baseTime);
         restaurant.addReservation(first, baseTime);
 
-        Reservation duplicate = new Reservation("JOHNSON", 4, true, baseTime.plusMinutes(5));
+        Reservation duplicate =
+            new Reservation("JOHNSON", 4, true, baseTime.plusMinutes(5));
         Exception thrown = null;
-        try {
+        try
+        {
             restaurant.addReservation(duplicate, baseTime.plusMinutes(5));
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             thrown = e;
         }
         assertNotNull(thrown);
     }
 
-    public void testCheckOutTableCalculatesBillAndSeatsNextWaiting() {
+
+    public void testCheckOutTableCalculatesBillAndSeatsNextWaiting()
+    {
         // Fill both 6-tops
-        restaurant.addReservation(new Reservation("Alpha", 6, false, baseTime), baseTime);
-        restaurant.addReservation(new Reservation("Beta", 6, false, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("Alpha", 6, false, baseTime),
+            baseTime);
+        restaurant.addReservation(
+            new Reservation("Beta", 6, false, baseTime),
+            baseTime);
 
         // Queue a third 6-person party
-        Reservation waiting = new Reservation("Gamma", 6, false, baseTime.plusMinutes(10));
+        Reservation waiting =
+            new Reservation("Gamma", 6, false, baseTime.plusMinutes(10));
         restaurant.addReservation(waiting, baseTime.plusMinutes(10));
         assertEquals(1, restaurant.getWaitlist().size());
 
@@ -139,36 +191,53 @@ public class RestaurantTest extends TestCase {
         assertFalse(restaurant.isNameActive("Alpha"));
     }
 
-    public void testCheckOutInvalidOrEmptyTableThrows() {
+
+    public void testCheckOutInvalidOrEmptyTableThrows()
+    {
         Exception missingTable = null;
-        try {
+        try
+        {
             restaurant.checkOutTable(99, baseTime);
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             missingTable = e;
         }
         assertNotNull(missingTable);
 
         Exception emptyTable = null;
-        try {
+        try
+        {
             restaurant.checkOutTable(1, baseTime);
-        } catch (IllegalStateException e) {
+        }
+        catch (IllegalStateException e)
+        {
             emptyTable = e;
         }
         assertNotNull(emptyTable);
     }
 
-    public void testEstimateWaitTime() {
+
+    public void testEstimateWaitTime()
+    {
         // Seat two 6-tops at 18:00 and 18:30
-        restaurant.addReservation(new Reservation("Seated1", 6, false, baseTime), baseTime);
-        restaurant.addReservation(new Reservation("Seated2", 6, false, baseTime.plusMinutes(30)), baseTime.plusMinutes(30));
+        restaurant.addReservation(
+            new Reservation("Seated1", 6, false, baseTime),
+            baseTime);
+        restaurant.addReservation(
+            new Reservation("Seated2", 6, false, baseTime.plusMinutes(30)),
+            baseTime.plusMinutes(30));
 
         // Queue two 6-person parties
-        Reservation wait1 = new Reservation("Wait1", 6, false, baseTime.plusMinutes(40));
-        Reservation wait2 = new Reservation("Wait2", 6, false, baseTime.plusMinutes(45));
+        Reservation wait1 =
+            new Reservation("Wait1", 6, false, baseTime.plusMinutes(40));
+        Reservation wait2 =
+            new Reservation("Wait2", 6, false, baseTime.plusMinutes(45));
         restaurant.addReservation(wait1, baseTime.plusMinutes(40));
         restaurant.addReservation(wait2, baseTime.plusMinutes(45));
 
-        // At 19:00 (60 mins after Seated1), Seated1 has 60 mins left of its 120-min max stay
+        // At 19:00 (60 mins after Seated1), Seated1 has 60 mins left of its
+        // 120-min max stay
         LocalDateTime checkTime = baseTime.plusMinutes(60);
         int estWait1 = restaurant.estimateWaitTime(wait1, checkTime);
         assertEquals(60, estWait1);
@@ -178,19 +247,28 @@ public class RestaurantTest extends TestCase {
         assertEquals(2, restaurant.getWaitlist().size());
     }
 
-    public void testGetOvertimeTables() {
-        restaurant.addReservation(new Reservation("EarlyBirds", 2, false, baseTime), baseTime);
-        restaurant.addReservation(new Reservation("Latecomers", 2, false, baseTime.plusMinutes(30)), baseTime.plusMinutes(30));
+
+    public void testGetOvertimeTables()
+    {
+        restaurant.addReservation(
+            new Reservation("EarlyBirds", 2, false, baseTime),
+            baseTime);
+        restaurant.addReservation(
+            new Reservation("Latecomers", 2, false, baseTime.plusMinutes(30)),
+            baseTime.plusMinutes(30));
 
         // At 20:05 (125 mins after EarlyBirds, 95 mins after Latecomers)
-        List<Table> overtime = restaurant.getOvertimeTables(baseTime.plusMinutes(125));
+        List<Table> overtime =
+            restaurant.getOvertimeTables(baseTime.plusMinutes(125));
         assertEquals(1, overtime.size());
         assertEquals("EarlyBirds", overtime.get(0).getReservation().getName());
     }
 
-    // ---- NEW: VIP member tests ----
+    // ---- VIP member tests ----
 
-    public void testRegisterMemberAndIsVipMember() {
+
+    public void testRegisterMemberAndIsVipMember()
+    {
         assertFalse(restaurant.isVipMember("1234"));
         restaurant.registerMember("1234");
         assertTrue(restaurant.isVipMember("1234"));
@@ -208,7 +286,9 @@ public class RestaurantTest extends TestCase {
         assertTrue(restaurant.isVipMember("1234"));
     }
 
-    public void testMemberIdBadFormatThrows() {
+
+    public void testMemberIdBadFormatThrows()
+    {
         assertTrue(registerThrows(null));
         assertTrue(registerThrows(""));
         assertTrue(registerThrows("123"));
@@ -224,7 +304,9 @@ public class RestaurantTest extends TestCase {
         assertTrue(isVipThrows("abcd"));
     }
 
-    public void testRegisteredMemberGetsVipPriorityInLine() {
+
+    public void testRegisteredMemberGetsVipPriorityInLine()
+    {
         fillSixTops();
         restaurant.registerMember("1234");
 
@@ -233,19 +315,27 @@ public class RestaurantTest extends TestCase {
         assertFalse(regularIsVip);
         assertTrue(memberIsVip);
 
-        restaurant.addReservation(new Reservation("Regular", 6, regularIsVip, baseTime), baseTime);
-        restaurant.addReservation(new Reservation("Member", 6, memberIsVip, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("Regular", 6, regularIsVip, baseTime),
+            baseTime);
+        restaurant.addReservation(
+            new Reservation("Member", 6, memberIsVip, baseTime),
+            baseTime);
 
         assertEquals(2, restaurant.getWaitlist().size());
         assertEquals("Member", restaurant.getWaitlist().peek().getName());
         assertTrue(restaurant.getWaitlist().peek().isVip());
     }
 
-    // ---- NEW: cancelReservation tests ----
+    // ---- cancelReservation tests ----
 
-    public void testCancelReservationRemovesWaitingParty() {
+
+    public void testCancelReservationRemovesWaitingParty()
+    {
         fillSixTops();
-        restaurant.addReservation(new Reservation("Wait1", 6, false, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("Wait1", 6, false, baseTime),
+            baseTime);
         assertEquals(1, restaurant.getWaitlist().size());
 
         restaurant.cancelReservation("wait1");  // case-insensitive
@@ -253,11 +343,19 @@ public class RestaurantTest extends TestCase {
         assertFalse(restaurant.isNameActive("Wait1"));
     }
 
-    public void testCancelReservationKeepsOrderOfOthers() {
+
+    public void testCancelReservationKeepsOrderOfOthers()
+    {
         fillSixTops();
-        restaurant.addReservation(new Reservation("Wait1", 6, false, baseTime), baseTime);
-        restaurant.addReservation(new Reservation("Wait2", 6, false, baseTime), baseTime);
-        restaurant.addReservation(new Reservation("Wait3", 6, false, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("Wait1", 6, false, baseTime),
+            baseTime);
+        restaurant.addReservation(
+            new Reservation("Wait2", 6, false, baseTime),
+            baseTime);
+        restaurant.addReservation(
+            new Reservation("Wait3", 6, false, baseTime),
+            baseTime);
 
         restaurant.cancelReservation("Wait2");
         assertEquals(2, restaurant.getWaitlist().size());
@@ -265,24 +363,37 @@ public class RestaurantTest extends TestCase {
         assertEquals("Wait3", restaurant.getWaitlist().dequeue().getName());
     }
 
-    public void testCancelReservationFreesNameForReuse() {
+
+    public void testCancelReservationFreesNameForReuse()
+    {
         fillSixTops();
-        restaurant.addReservation(new Reservation("Wait1", 6, false, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("Wait1", 6, false, baseTime),
+            baseTime);
         restaurant.cancelReservation("Wait1");
 
-        restaurant.addReservation(new Reservation("Wait1", 6, false, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("Wait1", 6, false, baseTime),
+            baseTime);
         assertEquals(1, restaurant.getWaitlist().size());
         assertTrue(restaurant.isNameActive("Wait1"));
     }
 
-    public void testCancelReservationNameNotWaitingThrows() {
+
+    public void testCancelReservationNameNotWaitingThrows()
+    {
         fillSixTops();
-        restaurant.addReservation(new Reservation("Wait1", 6, false, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("Wait1", 6, false, baseTime),
+            baseTime);
 
         Exception missing = null;
-        try {
+        try
+        {
             restaurant.cancelReservation("Ghost");
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             missing = e;
         }
         assertNotNull(missing);
@@ -290,41 +401,59 @@ public class RestaurantTest extends TestCase {
 
         // A seated party is not on the waitlist, so it cannot be cancelled here
         Exception seated = null;
-        try {
+        try
+        {
             restaurant.cancelReservation("SixOne");
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             seated = e;
         }
         assertNotNull(seated);
         assertTrue(restaurant.isNameActive("SixOne"));
     }
 
-    public void testCancelReservationEmptyWaitlistThrows() {
+
+    public void testCancelReservationEmptyWaitlistThrows()
+    {
         Exception thrown = null;
-        try {
+        try
+        {
             restaurant.cancelReservation("Anyone");
-        } catch (NoSuchElementException e) {
+        }
+        catch (NoSuchElementException e)
+        {
             thrown = e;
         }
         assertNotNull(thrown);
     }
 
-    public void testCancelReservationBlankOrNullNameThrows() {
+
+    public void testCancelReservationBlankOrNullNameThrows()
+    {
         fillSixTops();
-        restaurant.addReservation(new Reservation("Wait1", 6, false, baseTime), baseTime);
+        restaurant.addReservation(
+            new Reservation("Wait1", 6, false, baseTime),
+            baseTime);
 
         Exception blank = null;
-        try {
+        try
+        {
             restaurant.cancelReservation("   ");
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             blank = e;
         }
         assertNotNull(blank);
 
         Exception nullName = null;
-        try {
+        try
+        {
             restaurant.cancelReservation(null);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e)
+        {
             nullName = e;
         }
         assertNotNull(nullName);
