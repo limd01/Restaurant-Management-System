@@ -1,96 +1,84 @@
-import static org.junit.Assert.*;
 import java.time.LocalDateTime;
-import org.junit.Test;
 
-public class ReservationTest
+/** A party's reservation: name, size, VIP status, and time made. */
+public class Reservation
 {
+    public static final int MAX_NAME_LENGTH = 20;
+    public static final int MIN_PARTY = 1;
+    public static final int MAX_PARTY = 6;
 
-    private static
-        void
-        expectThrows(Class<? extends Exception> type, Runnable code)
+    private final String name;
+    private final int size;
+    private final boolean vip;
+    private final LocalDateTime reservationTime;
+
+    public Reservation(String name, int size, boolean vip, LocalDateTime time)
     {
-        try
+        if (!isValidName(name))
         {
-            code.run();
+            throw new IllegalArgumentException("Invalid name.");
         }
-        catch (Exception e)
+        if (size < MIN_PARTY || size > MAX_PARTY)
         {
-            assertTrue(type.isInstance(e));
-            return;
+            throw new IllegalArgumentException("Invalid party size.");
         }
-        fail("Expected " + type.getSimpleName());
-    }
-
-    private final LocalDateTime time = LocalDateTime.of(2026, 11, 12, 12, 0);
-
-    @Test
-    public void testValidReservationAndGetters()
-    {
-        Reservation party = new Reservation(" Smith  ", 4, true, time);
-        assertEquals("Smith", party.getName());
-        assertEquals(4, party.getSize());
-        assertTrue(party.isVip());
-        assertEquals(time, party.getReservationTime());
+        if (time == null)
+        {
+            throw new IllegalArgumentException("Time cannot be null.");
+        }
+        this.name = name.trim();
+        this.size = size;
+        this.vip = vip;
+        this.reservationTime = time;
     }
 
 
-    @Test
-    public void testRegularParty()
+    /** Name must be 1-20 letters, digits, or spaces. */
+    public static boolean isValidName(String name)
     {
-        Reservation party = new Reservation("Jones", 2, false, time);
-        assertFalse(party.isVip());
+        if (name == null)
+        {
+            return false;
+        }
+        String trimmed = name.trim();
+        if (trimmed.isEmpty() || trimmed.length() > MAX_NAME_LENGTH)
+        {
+            return false;
+        }
+        return trimmed.matches("[A-Za-z0-9 ]+");
     }
 
 
-    @Test
-    public void testRejectsNullOrBlankName()
+    public String getName()
     {
-        assertFalse(Reservation.isValidName(null));
-        assertFalse(Reservation.isValidName("   "));
-        expectThrows(
-            IllegalArgumentException.class,
-            () -> new Reservation("", 2, false, time));
+        return name;
     }
 
 
-    @Test
-    public void testRejectsLongOrSpecialCharacterName()
+    public int getSize()
     {
-        assertFalse(
-            Reservation.isValidName("This name is definitely too long"));
-        assertFalse(Reservation.isValidName("Smith, John"));
-        expectThrows(
-            IllegalArgumentException.class,
-            () -> new Reservation("Smith, John", 2, false, time));
+        return size;
     }
 
 
-    @Test
-    public void testRejectsPartySizeOutsideRange()
+    public boolean isVip()
     {
-        expectThrows(
-            IllegalArgumentException.class,
-            () -> new Reservation("Smith", 0, false, time));
-        expectThrows(
-            IllegalArgumentException.class,
-            () -> new Reservation("Smith", 7, false, time));
+        return vip;
     }
 
 
-    @Test
-    public void testRejectsNullReservationTime()
+    public LocalDateTime getReservationTime()
     {
-        expectThrows(
-            IllegalArgumentException.class,
-            () -> new Reservation("Smith", 2, false, null));
+        return reservationTime;
     }
 
 
-    @Test
-    public void testToStringContainsPartyInformation()
+    public String toString()
     {
-        Reservation party = new Reservation("Lee", 1, true, time);
-        assertTrue(party.toString().contains("Lee"));
-        assertTrue(party.toString().contains("VIP"));
+        if (vip)
+        {
+            return name + " (party of " + size + ", VIP)";
+        }
+        return name + " (party of " + size + ")";
     }
 }
