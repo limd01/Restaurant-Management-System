@@ -91,10 +91,10 @@ We did not implement a graphical interface or the manual skip feature.
 | Class | Who Worked on It | How |
 | --- | --- | --- |
 | DLinkedDeque | Anna-Maria | Wrote and revised the class |
-| DLinkedDequeTest | Don (confirm) | Wrote tests for the deque |
+| DLinkedDequeTest | Chandrika | Wrote tests for the deque |
 | MenuItem | Chandrika | Wrote and tested the class with GenAI assistance |
 | MenuItemTest | Chandrika | Wrote test cases with GenAI assistance |
-| Restaurant | Anna-Maria | Wrote and revised the restaurant logic |
+| Restaurant | Anna-Maria, Chandrika | Wrote and updated the restaurant logic |
 | RestaurantTest | Chandrika | Wrote test cases with GenAI assistance |
 | Reservation | Chandrika | Wrote and tested the class with GenAI assistance |
 | ReservationTest | Chandrika | Wrote test cases with GenAI assistance |
@@ -106,12 +106,20 @@ We did not implement a graphical interface or the manual skip feature.
 | HostControllerTest | Chandrika | Wrote test cases with GenAI assistance |
 | ConsoleView | Don | Wrote the console menu with GenAI assistance |
 | Main | Don | Wrote the startup class with GenAI assistance |
-| CsvStore | To confirm | Implemented CSV saving and loading |
-| CsvStoreTest | To confirm | Tested CSV saving and loading |
-| ConsoleViewTest | To confirm | Tested console interaction and invalid inputs |
-| RestaurantOrderingTest | To confirm | Tested food ordering and billing |
-| RestaurantSeatingTest | To confirm | Tested table assignments and seating |
-| WaitQueueToListTest | To confirm | Tested waiting queue conversion |
+| CsvStore | Chandrika | Implemented CSV saving and loading |
+| CsvStoreTest | Chandrika | Tested CSV saving and loading |
+| ConsoleViewTest | Chandrika | Tested console interaction and invalid inputs |
+| RestaurantOrderingTest | Chandrika | Tested food ordering and billing |
+| RestaurantSeatingTest | Chandrika | Tested table assignments and seating |
+| WaitQueueToListTest | Chandrika | Tested waiting queue conversion |
+
+## Additional Contributions
+
+| Member | Contribution |
+| --- | --- |
+| Don | Created and managed the GitHub repository |
+| Chandrika | Created the original attribution table |
+| Everyone | Group planning, testing, and presentation preparation |
 
 ## Additional Contributions
 
