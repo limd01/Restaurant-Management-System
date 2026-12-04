@@ -1,13 +1,19 @@
 import java.util.NoSuchElementException;
 
-public class DLinkedDeque<T> {
+/**
+ * A doubly linked deque: add, remove and peek at both ends in constant time.
+ */
+public class DLinkedDeque<T>
+{
 
-    private static class Node<T> {
+    private static class Node<T>
+    {
         T data;
         Node<T> prev;
         Node<T> next;
 
-        Node(T data) {
+        Node(T data)
+        {
             this.data = data;
         }
     }
@@ -16,23 +22,29 @@ public class DLinkedDeque<T> {
     private Node<T> tail;
     private int size;
 
-    public DLinkedDeque() {
+    public DLinkedDeque()
+    {
         this.head = null;
         this.tail = null;
         this.size = 0;
     }
 
-    /**
-     * Adds an element to the front of the deque.
-     */
-    public void addFirst(T item) {
-        if (item == null) {
-            throw new IllegalArgumentException("Cannot add null item to deque.");
+
+    /** Adds an element to the front of the deque. */
+    public void addFirst(T item)
+    {
+        if (item == null)
+        {
+            throw new IllegalArgumentException(
+                "Cannot add null item to deque.");
         }
         Node<T> newNode = new Node<>(item);
-        if (isEmpty()) {
+        if (isEmpty())
+        {
             head = tail = newNode;
-        } else {
+        }
+        else
+        {
             newNode.next = head;
             head.prev = newNode;
             head = newNode;
@@ -40,17 +52,22 @@ public class DLinkedDeque<T> {
         size++;
     }
 
-    /**
-     * Adds an element to the back of the deque.
-     */
-    public void addLast(T item) {
-        if (item == null) {
-            throw new IllegalArgumentException("Cannot add null item to deque.");
+
+    /** Adds an element to the back of the deque. */
+    public void addLast(T item)
+    {
+        if (item == null)
+        {
+            throw new IllegalArgumentException(
+                "Cannot add null item to deque.");
         }
         Node<T> newNode = new Node<>(item);
-        if (isEmpty()) {
+        if (isEmpty())
+        {
             head = tail = newNode;
-        } else {
+        }
+        else
+        {
             newNode.prev = tail;
             tail.next = newNode;
             tail = newNode;
@@ -58,17 +75,21 @@ public class DLinkedDeque<T> {
         size++;
     }
 
-    /**
-     * Removes and returns the element at the front of the deque.
-     */
-    public T removeFirst() {
-        if (isEmpty()) {
+
+    /** Removes and returns the element at the front of the deque. */
+    public T removeFirst()
+    {
+        if (isEmpty())
+        {
             throw new NoSuchElementException("Deque is empty.");
         }
         T data = head.data;
-        if (head == tail) {
+        if (head == tail)
+        {
             head = tail = null;
-        } else {
+        }
+        else
+        {
             head = head.next;
             head.prev = null;
         }
@@ -76,17 +97,21 @@ public class DLinkedDeque<T> {
         return data;
     }
 
-    /**
-     * Removes and returns the element at the back of the deque.
-     */
-    public T removeLast() {
-        if (isEmpty()) {
+
+    /** Removes and returns the element at the back of the deque. */
+    public T removeLast()
+    {
+        if (isEmpty())
+        {
             throw new NoSuchElementException("Deque is empty.");
         }
         T data = tail.data;
-        if (head == tail) {
+        if (head == tail)
+        {
             head = tail = null;
-        } else {
+        }
+        else
+        {
             tail = tail.prev;
             tail.next = null;
         }
@@ -94,44 +119,50 @@ public class DLinkedDeque<T> {
         return data;
     }
 
+
     /**
      * Returns the element at the front without removing it, or null if empty.
      */
-    public T peekFirst() {
-        if (isEmpty()) {
+    public T peekFirst()
+    {
+        if (isEmpty())
+        {
             return null;
         }
         return head.data;
     }
 
+
     /**
      * Returns the element at the back without removing it, or null if empty.
      */
-    public T peekLast() {
-        if (isEmpty()) {
+    public T peekLast()
+    {
+        if (isEmpty())
+        {
             return null;
         }
         return tail.data;
     }
 
-    /**
-     * Returns true if the deque contains no elements.
-     */
-    public boolean isEmpty() {
+
+    /** Returns true if the deque contains no elements. */
+    public boolean isEmpty()
+    {
         return size == 0;
     }
 
-    /**
-     * Returns the number of elements in the deque.
-     */
-    public int size() {
+
+    /** Returns the number of elements in the deque. */
+    public int size()
+    {
         return size;
     }
 
-    /**
-     * Removes all elements from the deque.
-     */
-    public void clear() {
+
+    /** Removes all elements from the deque. */
+    public void clear()
+    {
         head = null;
         tail = null;
         size = 0;
