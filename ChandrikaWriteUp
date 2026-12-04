@@ -1,0 +1,23 @@
+What changed from the spec, and why
+
+Our plan had one class, Manager, that held the seating rules but was supposed to be the middleman. We split it into Restaurant (the rules) and HostController (just the middleman), so the rules live in one place. We also made the middleman return plain text messages instead of special result objects, because the extra classes weren't needed for a simple console program. Late in the project we also changed seating: when a table frees up, the longest-waiting group that fits gets it, so a group of 6 at the front of the line can't leave a small table empty while a group of 2 waits behind them.
+
+What "separation of concerns" means to me now
+
+In Week 10 I thought it meant putting each method in the right class. Now I think it means being able to change one part without touching the others. For example, I can test the seating rules in RestaurantTest without any screen or keyboard involved.
+
+Where keeping model and view apart paid off
+
+When we added VIP members and cancelling a waiting group in D4, we didn't have to change the classes for tables, reservations or menu items. It also made testing easy: ConsoleViewTest types fake keystrokes into the screen, while RestaurantTest checks the rules directly.
+
+What the D4 feature revealed, and what I'd draw differently
+
+It showed that the waiting line (WaitQueue) does more than our diagram said: it keeps VIPs at the front, blocks duplicate names and limits the line to 15 groups. So when someone cancels, it also has to keep its VIP count correct. If I started over, I'd draw WaitQueue as its own box listing those jobs.
+
+Where MVC felt like overhead
+
+Each new feature needed changes in three places, like the food wait estimate in Restaurant, HostController and ConsoleView. The cost is that if the host types something wrong, the screen shows an error message and goes back to the main menu instead of asking for just that one answer again. We kept it that way to keep the middleman simple.
+
+How my use of GenAI shifted across the three projects
+
+In the first we only used it to brainstorm ideas and do a last check. In the second project, Claude checked our draft against the rubric. In the third project Claude helped me understand the concepts better to be able to code it.
